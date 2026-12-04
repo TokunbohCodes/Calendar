@@ -371,8 +371,12 @@ body {
     }
 
     .buttons-wrapper{
-      gap: var(--spacing-3);
+      flex-direction: column;
+      align-items: flex-end;
+      gap: var(--spacing-4);
     }
+
+
 
     .days-grid{
       gap: 6px;
