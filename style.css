@@ -1,0 +1,444 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+:root {
+  --bg: #041832;
+  --bg-secondary: #020c19;
+  --card: #081421;
+  --card-border: 1px solid rgba(255, 255, 255, 0.08);
+
+  --text-primary: #e2e8f0;
+  --text-secondary: #d4d4d8;
+  --text-muted: #a1a1aa;
+  --text-disabled: #737373;
+
+  --accent: #38bdf8;
+
+  --font-xs: 0.75rem;
+  --font-sm: 0.875rem;
+  --font-base: 1rem;
+  --font-lg: 1.125rem;
+  --font-xl: 1.25rem;
+  --font-2xl: 1.5rem;
+  --font-3xl: 2rem;
+  --font-4xl: 2.5rem;
+
+  --spacing-1: 0.25rem; /* 4px */
+  --spacing-2: 0.5rem; /* 8px */
+  --spacing-3: 0.75rem; /* 12px */
+  --spacing-4: 1rem; /* 16px */
+  --spacing-5: 1.5rem; /* 24px */
+  --spacing-6: 2rem; /* 32px */
+  --spacing-7: 2.5rem; /* 40px */
+  --spacing-8: 3rem; /* 48px */
+  --spacing-9: 4rem; /* 64px */
+
+  --font-display: 'Fraunces', serif;
+  --font-body: 'Mulish', sans -serif;
+
+  --shadow-: 0 2px 4px rgba(0, 0, 0, 0.5), 0 -8px 24px rgba(0, 0, 0, 0.6);
+
+  --radius-full: 999px;
+  --border-round: 50%;
+
+  --transition: 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body {
+  font-family: var(--font-body);
+  background: linear-gradient(135deg, var(--bg,), var(--bg-secondary));
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+.container {
+  width: min(100% - 4rem, 500px);
+  margin: 4rem auto;
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: 20px;
+  padding: 2rem 2rem;
+  border: 2px solid rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.day-number {
+  font-size: 7rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  font-family: var(--font-display);
+  font-style: italic;
+  color: #046fdb;
+}
+
+.month-title {
+  text-transform: uppercase;
+  letter-spacing: 0.004;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.date-wrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-8);
+}
+
+.year-title {
+  color: var(--text-disabled);
+  font-size: 2rem;
+  font-weight: normal;
+  letter-spacing: 0.06;
+}
+.weekday-title {
+  color: var(--text-muted);
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 0.06;
+}
+
+.buttons-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-6);
+}
+
+.slide-buttons button {
+  border: none;
+  background: transparent;
+  font-size: var(--font-lg);
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform (--transition);
+}
+
+.buttons-wrapper button i{
+  color: red;
+  pointer-events: none;
+  font-size: 20px;
+}
+
+.buttons-wrapper button:hover {
+  transform: translateY(-2px);
+}
+
+
+.today-button-wrapper .todayBtn{
+  color: white;
+  padding: 0.5rem 2rem;
+  border-radius: 10px;
+  font-size: var(--font-lg);
+  font-weight: 800;
+  background: #046fdb;
+  border: none;
+  cursor: pointer;
+}
+
+.weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  justify-items: center;
+  margin-bottom: var(--spacing-6);
+}
+
+.weekdays > p {
+  text-transform: capitalize;
+  font-weight: 700;
+}
+
+.days-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 10px;
+  justify-items: center;
+  /* align-items: center;  */
+}
+
+.day {
+  position: relative;
+  width: 48px;
+  aspect-ratio: 1;
+  border: 3px solid rgba(255, 255, 255, 0.09);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 2px 5px 10px rgba(0, 0, 0, 0.5);
+  color: var(--text-primary);
+  transition: var(--transition);
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: var(--font-lg);
+  font-weight: 900;
+  overflow: hidden;
+}
+
+.day:hover {
+  transform: translateY(-2px);
+  background-color: rgba(0, 0, 0, 0.1);
+}
+
+.day.empty{
+  visibility: hidden;
+}
+.day.today{
+  background-color: #046fdb;
+  font-size: var(--font-lg);
+  font-weight: 900;
+}
+
+.day.has-a-note::after {
+  content: "";
+  width: 100%;
+  height: 4px;
+  position: absolute;
+  bottom: 0;
+  background-color: #f4311f;
+}
+
+
+.modal {
+  width: 100%;
+  height: 100%;
+  z-index: 100;
+  background: rgba(0, 0, 0, 0.09);
+  backdrop-filter: blur(18px);
+  position: fixed;
+  top: 0;
+  left: 0;
+  display: none;
+  justify-content: center;
+  padding-top: 10rem;
+  border-radius: 20px;
+  border: none;
+}
+
+.modal-content {
+  position: relative;
+  border-radius: 20px;
+  padding: 2rem;
+  width: 400px;
+  background: rgba(44, 68, 88, 0.8);
+  height: 400px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  animation: slide-in forwards;
+  border: none;
+  box-shadow: var(--shadow-);
+}
+
+.time,
+.note {
+  display: block;
+}
+
+.modal-content .time {
+  font-size: var(--font-2xl);
+  font-weight: 700;
+}
+.note {
+  width: 100%;
+  padding: 2rem;
+  resize: none;
+  background-color: rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  color: var(--text-primary);
+  border: none;
+  outline: none;
+  font-size: var(--font-lg);
+  text-transform: capitalize;
+  font-weight: 600;
+}
+.note::placeholder {
+  font-size: var(--font-base);
+  color: #e2e8f0;
+}
+
+.buttons-container {
+  display: flex;
+  gap: var(--spacing-6);
+}
+
+.buttons-container > button {
+  flex: 1;
+  padding: 1rem 0;
+  border-radius: 10px;
+  font-size: var(--font-base);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.buttons-container > button:nth-child(1) {
+  background: #02ab3d;
+  border: none;
+  color: #fff;
+  transition: all var(--transition);
+}
+
+.buttons-container > button:nth-child(1):hover {
+  background: #049537;
+  transform: translateY(-2px);
+}
+
+.buttons-container > button:nth-child(2) {
+  background: #ab0b02;
+  border: none;
+  color: #fff;
+  transition: all var(--transition);
+}
+
+.buttons-container > button:nth-child(2):hover {
+  background: #a1120b;
+  transform: translateY(-2px);
+}
+
+.closed-modal-btn {
+  height: 48px;
+  width: 48px;
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  padding: 0.5em;
+  border-radius: var(--radius-full);
+  background: #010101;
+  border: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  color: #f6f6ff;
+  font-weight: 700;
+  box-shadow: 0 2px 8px;
+  box-shadow: -0 -8px -3px;
+  transition: var(--transition);
+}
+
+.closed-modal-btn:hover {
+  background-color: #121111;
+}
+
+.closed-modal i {
+  height: 60%;
+  font-weight: 900;
+}
+
+@keyframes slide-in {
+  from {
+    transform: translateY(-30);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+
+@media (max-width:486px) {
+    .container {
+      margin: 8rem auto;
+      padding: var(--spacing-2);
+    }
+
+    .day-number{
+      font-size: clamp(3rem, 4vw, 4rem);
+    }
+    .month-title{
+      font-size: clamp(1.4rem, 2.4vw, 2rem);
+      margin-bottom: var(--spacing-2);
+    }
+    .date-wrapper{
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--spacing-2);
+    }
+
+    .year-title{
+      order: 2;
+    }
+
+    .weekday-title{
+      order: 1;
+      font-size: clamp(1.4rem, 2.4vw, 2rem);
+    }
+
+    .buttons-wrapper{
+      gap: var(--spacing-3);
+    }
+
+    .days-grid{
+      gap: 6px;
+    }
+
+    .day{
+      width: 40px;
+      border: 2px solid;
+      border-radius: 6px;
+      font-size: var(--font-base);
+    }
+}
+@media (max-width:326px) {
+
+  .modal-content {
+    width: 100%;
+    max-width: 250px;
+  }
+    .container {
+      margin: 6rem auto;
+      padding: var(--spacing-2);
+    }
+
+    .day-number{
+      font-size: clamp(2rem, 3vw, 3rem);
+    }
+    .month-title{
+      font-size: clamp(1.2rem, 2.2vw, 1.8rem);
+      margin-bottom: var(--spacing-2);
+    }
+    .date-wrapper{
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--spacing-2);
+    }
+
+    .year-title{
+      order: 2;
+    }
+
+    .weekday-title{
+      order: 1;
+      font-size: clamp(1.2rem, 2.2vw, 1.4rem);
+    }
+
+    .buttons-wrapper{
+      gap: var(--spacing-2);
+    }
+
+    .days-grid{
+      gap: 6px;
+    }
+
+    .day{
+      width: 34px;
+      border: 2px solid;
+      border-radius: 6px;
+      font-size: var(--font-base);
+    }
+
+    .weekdays p{
+      max-width: max-content;
+    }
+
+    .closed-modal-btn{
+      width: 30px;
+      height: 30px;
+    }
+}

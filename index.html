@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Mulish:ital,wght@0,200..1000;1,200..1000&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+      integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <title>Calendar 📅</title>
+    <script src="/script.js" defer></script>
+  </head>
+  <body>
+
+        <div class="container">
+          <section class="calendar-title-wrapper">
+            <h1 class="day-number" id="day-number"></h1>
+            <h1 class="month-title" id="month-title"></h1>
+          </section>
+
+          <section class="date-wrapper">
+            <h2 class="year-title" id="year-title"></h2>
+            <h2 class="weekday-title" id="weekday-title"></h2>
+          </section>
+          <div class="buttons-wrapper">
+            <div class="slide-buttons">
+              <button id="prevBtn"><i class="fa-solid fa-angle-left"></i></button>
+              <button id="nextBtn"><i class="fa-solid fa-angle-right"></i></button>
+            </div>
+
+            <div class="today-button-wrapper">
+              <button class="todayBtn" id="todayBtn">Today</button>
+            </div>
+          </div>
+
+          <div class="weekdays">
+            <p>sun</p>
+            <p>mon</p>
+            <p>tue</p>
+            <p>wed</p>
+            <p>thur</p>
+            <p>fri</p>
+            <p>sat</p>
+          </div>
+
+          <div class="days-grid" id="days-grid">
+          </div>
+
+          <section class="modal" id="modal">
+            <dialog aria-modal="modal" class="modal-content">
+                   <button type="button" class="closed-modal-btn" id="closed-modal-btn">
+                       <i class="fa-solid fa-x"></i>
+                   </button>
+                     <input class="note" id="note" placeholder="Enter your note...">
+                     </input>
+                     <div class="buttons-container">
+                       <button type="button" class"addBtn" id="addBtn">ADD NOTE</button>
+                       <button type="button" class"delBtn" id="delBtn">DELETE NOTE</button>
+                     </div>
+                    </dialog>
+          </section>
+        </div>
+
+
+
+
+  </body>
+</html>
